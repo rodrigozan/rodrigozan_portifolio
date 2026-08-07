@@ -17,9 +17,10 @@
 | 3 | Works (JSON-driven) + sub-marca Athos Management | 2 |
 | 4 | Seção Música/Ficção Especulativa | 1 |
 | 5 | Motion, i18n, acessibilidade, performance | 1-2 |
-| 6 | QA, SEO, deploy e lançamento | 1 |
+| 6 | MCP endpoint + AEO | 0.5 |
+| 7 | QA, SEO, deploy e lançamento | 1 |
 
-Total estimado: **8-10 sprints** (~2 a 2,5 meses em ritmo de projeto paralelo).
+Total estimado: **8,5-10,5 sprints** (~2 a 2,5 meses em ritmo de projeto paralelo).
 
 ---
 
@@ -124,15 +125,31 @@ Total estimado: **8-10 sprints** (~2 a 2,5 meses em ritmo de projeto paralelo).
 
 ---
 
-## Fase 6 — QA, SEO e Lançamento
+## Fase 6 — MCP Endpoint + AEO
+
+**Objetivo:** tornar o portfólio legível e "respondível" por agentes de IA (recrutadores usando LLMs, crawlers de busca por IA), reaproveitando os dados já estruturados (`works.json`, copy de About) sem duplicar conteúdo. Trabalho leve — algumas horas, não dias.
+
+### Sprint 6.1
+- [ ] Decidir plataforma de backend leve para o endpoint MCP (Vercel Serverless/Edge Functions, Netlify Functions, ou servidor Node/Express separado) — depende da decisão de deploy da Fase 0
+- [ ] Implementar endpoint MCP (JSON-RPC sobre HTTP) com as tools `get_resume`, `get_projects`, `check_availability` (e opcionalmente `get_contact`)
+- [ ] Reaproveitar `works.json` e o copy de About como fonte única de verdade das tools (sem duplicar conteúdo manualmente)
+- [ ] Criar `llms.txt` na raiz do domínio (convenção llmstxt.org): quem é Rodrigo, stack, links principais
+- [ ] Implementar middleware de detecção de user-agent de terminal (curl/wget) servindo `/resume.txt` em texto puro
+- [ ] Testar manualmente: chamadas JSON-RPC nas tools via curl, acesso a `llms.txt` e a `/resume.txt` via terminal
+
+**Entregável:** recrutador ou agente de IA que acessa o site via terminal ou agente/LLM recebe respostas estruturadas e corretas sobre stack, projetos e disponibilidade.
+
+---
+
+## Fase 7 — QA, SEO e Lançamento
 
 **Objetivo:** publicar o site em produção com qualidade validada.
 
-### Sprint 6.1
+### Sprint 7.1
 - [ ] Meta tags, Open Graph, favicon, sitemap.xml
 - [ ] Teste cross-browser (Chrome, Firefox, Safari) e cross-device
 - [ ] Revisão final de copy (PT e EN)
-- [ ] Configurar domínio e deploy (Vercel/Netlify — decisão da Fase 0)
+- [ ] Configurar domínio e deploy (Vercel/Netlify — decisão da Fase 0), validando que o backend leve do endpoint MCP (Fase 6) funciona em produção
 - [ ] Checklist de Definition of Done do PRD (seção 10) — validar item a item
 - [ ] Publicação
 
