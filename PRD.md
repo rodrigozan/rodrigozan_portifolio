@@ -13,6 +13,18 @@ Site de portfólio pessoal para Rodrigo Zan — desenvolvedor, músico e criador
 
 Referência direta de estrutura e linguagem de interação: **alche.studio** (estúdio criativo japonês) — adotamos os padrões que funcionam (cases com resultado em destaque, produto próprio como sub-marca, frase-manifesto em tela cheia, bilíngue nativo) e evitamos os erros identificados na análise (tempo de carregamento alto, ferramentas de debug expostas em produção, conteúdo crítico preso em WebGL sem fallback textual).
 
+### 1.1 Fonte de conteúdo real
+
+O arquivo `portifolio_modelo.html` (raiz do repo) é um protótipo estático com o **conteúdo real** extraído do LinkedIn e do GitHub de Rodrigo Zandonadi, e deve ser usado como fonte de verdade para o copy e os dados das seções técnicas da v1 — não apenas como referência visual. As seções de música (Rod Lofi) e escrita/ficção especulativa presentes nesse modelo ficam **fora do escopo** desta análise de conteúdo e não devem ser copiadas.
+
+Conteúdo a reaproveitar do modelo:
+- **Identidade/Hero**: nome "Rodrigo Zandonadi", título "Full Stack Developer — São José dos Campos, BR", tagline "constrói sistemas com ritmo", tags de stack em destaque (React, Node.js, Angular/Ionic, C#/ASP, MongoDB·SQL, Kotlin)
+- **About**: formação (Marketing + Análise e Desenvolvimento de Sistemas), stacks de atuação (Node.js/C#/PHP no backend, React/Angular/Vue no front, Kotlin mobile), menção à Phanter AI como marca própria; números reais — 209 repositórios públicos no GitHub, 478 contribuições no último ano, nível "Programador Web V" na ACTi
+- **Stack**: listas por categoria — Frontend (React.js, Angular, Vue/Nuxt, Ionic), Backend (Node.js/Express, C#/ASP.NET MVC, PHP, TypeScript), Dados (MongoDB, SQL Server, Stored Procedures, WordPress/WP-CLI), Mobile & Outros (Kotlin/Gradle, Java, Git, Google Ads)
+- **Works/Projetos** (para popular `works.json`): `minhahoraagora` (Kotlin), `wp-i-am-writer` (PHP), `wakandaforeverbank` (Java), `writers_platform_nuxt_v1` (Vue), `whatsapp_api_whapi` (TypeScript), `barcode_reader` (TypeScript) — com as descrições já escritas no modelo
+- **Trajetória (LinkedIn)**: Programador Web V na ACTi Tecnologia e Sistemas de Informação (out/2025–atual), Programador Web III na ACTi (jun/2024–out/2025), Desenvolvedor Full Stack na dbsnOOp (abr/2023–dez/2023), Desenvolvedor Pleno I na G4F Soluções Corporativas (nov/2021–set/2022)
+- **Contato**: links diretos para GitHub (github.com/rodrigozan) e LinkedIn (linkedin.com/in/rodrigozandonadi)
+
 ## 2. Objetivos
 
 | Objetivo | Métrica de sucesso |
@@ -70,12 +82,15 @@ Esses três públicos coexistem no mesmo site, então a navegação precisa deix
 - Filtro por tag
 - Página de detalhe por projeto (opcional v1, pode ser modal)
 - **Fonte de dados: arquivo JSON versionado no projeto** (ex: `src/data/works.json`), não hardcoded em componentes — o usuário atualiza a lista de projetos editando o JSON diretamente, sem precisar tocar em código de UI. Estrutura mínima por item: `id, nome, resultado_destaque, descricao, tags[], imagem, ano, link (opcional)`.
+- **Conteúdo inicial de `works.json`**: os 6 repositórios listados em `portifolio_modelo.html` (`minhahoraagora`, `wp-i-am-writer`, `wakandaforeverbank`, `writers_platform_nuxt_v1`, `whatsapp_api_whapi`, `barcode_reader`), com as descrições já escritas no modelo — servem de ponto de partida real, não placeholder.
 
 ### 5.4 Sub-marca em destaque
 - **Athos Management** recebe item de navegação próprio e seção dedicada, tratado como marca dentro do site, não como item de lista.
 
 ### 5.5 About
 - Bio, trajetória, dados relevantes (não repetir literalmente o texto do Hero/Manifesto — evitar redundância, problema identificado na Alche)
+- Base de conteúdo: bio e números reais de `portifolio_modelo.html` (formação, stacks de atuação, 209 repositórios públicos, 478 contribuições no último ano, nível "Programador Web V" na ACTi) — ver seção 1.1
+- Trajetória profissional (timeline) deve refletir o histórico real do LinkedIn já levantado no modelo: ACTi Tecnologia (Programador Web V e III), dbsnOOp, G4F Soluções Corporativas
 
 ### 5.6 Música / Ficção Especulativa
 - Seção própria com identidade visual diferenciada (pode ter paleta ou textura distinta do resto do site, sinalizando "outro modo" sem quebrar a coerência geral)
@@ -84,6 +99,7 @@ Esses três públicos coexistem no mesmo site, então a navegação precisa deix
 ### 5.7 Contato
 - CTA presente em Hero, final de Works e footer
 - Canal definido (a decidir: formulário nativo, mailto, link externo tipo Notion/Calendly)
+- Links diretos já confirmados em `portifolio_modelo.html`: GitHub (github.com/rodrigozan) e LinkedIn (linkedin.com/in/rodrigozandonadi) — devem estar presentes independentemente do canal de contato principal escolhido
 
 ### 5.8 Navegação e Footer
 - Nav fixo enxuto (inspirado na Alche): Home / Works / [Sub-marca] / About / Música / Contato
@@ -125,7 +141,7 @@ Baseado na análise comparativa de alche.studio (três análises cruzadas: Claud
 | Qual produto vira a sub-marca em destaque | ✅ Definido: **Athos Management** |
 | Fonte dos dados de Works | ✅ Definido: **JSON local editável** (`src/data/works.json`) |
 | Bilíngue: apresentação simultânea PT/EN ou toggle | **Pendente** |
-| Copy definitivo (tagline, manifesto, bios) | **Pendente — a ser escrito na Fase de Conteúdo** |
+| Copy definitivo (tagline, manifesto, bios) | ✅ Base real disponível em `portifolio_modelo.html` (seção 1.1) — falta apenas adaptar tom/manifesto, o conteúdo factual (bio, stack, projetos, trajetória) já está levantado |
 | Canal de contato (formulário vs. link externo) | **Pendente** |
 | Nível de investimento em 3D/WebGL | **Pendente — depende de orçamento de tempo e hardware alvo** |
 | Biblioteca de estilo (Tailwind vs. CSS Modules vs. outro) | **Pendente — recomendação: Tailwind** |

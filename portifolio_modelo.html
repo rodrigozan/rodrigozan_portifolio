@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rodrigo Zandonadi — Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0D18;
+    --bg-panel: #12162A;
+    --bg-panel-2: #171C33;
+    --gold: #C9A24B;
+    --teal: #3FBFAE;
+    --text: #EDEAE1;
+    --muted: #8B90A8;
+    --line: rgba(237,234,225,0.09);
+    --serif: 'Fraunces', serif;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--gold); color:#0A0D18;}
+
+  .noise{
+    position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 6vw;
+    backdrop-filter:blur(10px);
+    background:rgba(10,13,24,0.55);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{font-family:var(--mono); font-size:.85rem; letter-spacing:.12em; color:var(--gold);}
+  nav{display:flex; gap:28px; font-family:var(--mono); font-size:.78rem; letter-spacing:.06em;}
+  nav a{color:var(--muted); transition:color .25s;}
+  nav a:hover{color:var(--text);}
+
+  section{position:relative; z-index:2; padding:120px 6vw;}
+  .eyebrow{
+    font-family:var(--mono); font-size:.75rem; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--teal); margin-bottom:18px; display:block;
+  }
+
+  /* HERO */
+  .hero{
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding-top:140px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.4fr 1fr; gap:60px; align-items:end;
+  }
+  .hero h1{
+    font-family:var(--serif); font-weight:600; font-size:clamp(2.6rem,6vw,5.4rem);
+    line-height:1.02; letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:italic; font-weight:300; color:var(--gold);}
+  .hero p.lead{
+    margin-top:26px; max-width:520px; color:var(--muted); font-size:1.05rem;
+  }
+  .hero-tags{display:flex; gap:10px; flex-wrap:wrap; margin-top:34px;}
+  .tag{
+    font-family:var(--mono); font-size:.72rem; padding:6px 12px; border:1px solid var(--line);
+    border-radius:100px; color:var(--muted);
+  }
+  .wave{
+    height:64px; width:100%;
+  }
+  .wave rect{fill:var(--gold);}
+
+  .scroll-cue{
+    position:absolute; bottom:36px; left:6vw; font-family:var(--mono); font-size:.7rem;
+    color:var(--muted); letter-spacing:.1em; display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue::before{
+    content:''; width:1px; height:40px; background:linear-gradient(var(--gold), transparent);
+  }
+
+  /* SECTION LABELS */
+  h2.section-title{
+    font-family:var(--serif); font-weight:500; font-size:clamp(1.8rem,3.4vw,2.6rem);
+    margin-bottom:44px; max-width:640px;
+  }
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:.9fr 1.4fr; gap:70px;}
+  .about-grid p{color:var(--muted); margin-bottom:16px; font-size:1rem;}
+  .about-grid strong{color:var(--text); font-weight:500;}
+  .facts{display:flex; flex-direction:column; gap:22px; border-left:1px solid var(--line); padding-left:28px;}
+  .fact-num{font-family:var(--serif); font-size:2.2rem; color:var(--gold); line-height:1;}
+  .fact-label{font-family:var(--mono); font-size:.72rem; color:var(--muted); letter-spacing:.08em; margin-top:4px;}
+
+  /* STACK */
+  .stack-wrap{background:var(--bg-panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .stack-cols{display:grid; grid-template-columns:repeat(4,1fr); gap:36px;}
+  .stack-col h4{font-family:var(--mono); font-size:.75rem; letter-spacing:.1em; color:var(--teal); margin-bottom:16px; text-transform:uppercase;}
+  .stack-col ul{list-style:none;}
+  .stack-col li{
+    font-family:var(--serif); font-size:1.15rem; padding:8px 0; border-bottom:1px solid var(--line); color:var(--text);
+  }
+
+  /* PROJECTS */
+  .projects{display:flex; flex-direction:column;}
+  .project{
+    display:grid; grid-template-columns:80px 1fr auto; gap:24px; align-items:baseline;
+    padding:28px 0; border-bottom:1px solid var(--line);
+    transition:padding-left .3s;
+  }
+  .project:hover{padding-left:14px; background:linear-gradient(90deg, rgba(201,162,75,.06), transparent);}
+  .project-idx{font-family:var(--mono); color:var(--muted); font-size:.85rem;}
+  .project-name{font-family:var(--serif); font-size:1.5rem; color:var(--text);}
+  .project-desc{color:var(--muted); font-size:.92rem; margin-top:6px; max-width:520px;}
+  .project-lang{font-family:var(--mono); font-size:.72rem; color:var(--gold); text-align:right; white-space:nowrap;}
+
+  /* EXPERIENCE */
+  .timeline{border-left:1px solid var(--line); margin-left:6px;}
+  .tl-item{position:relative; padding:0 0 44px 32px;}
+  .tl-item::before{
+    content:''; position:absolute; left:-6px; top:4px; width:11px; height:11px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--gold);
+  }
+  .tl-role{font-family:var(--serif); font-size:1.3rem;}
+  .tl-meta{font-family:var(--mono); font-size:.75rem; color:var(--muted); margin-top:4px; letter-spacing:.03em;}
+  .tl-company{color:var(--teal);}
+
+  /* CREATIVE */
+  .creative-wrap{background:var(--bg-panel-2);}
+  .creative-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+  .creative-card{border:1px solid var(--line); padding:40px 34px; border-radius:4px; position:relative; overflow:hidden;}
+  .creative-card h3{font-family:var(--serif); font-size:1.6rem; margin-bottom:14px;}
+  .creative-card p{color:var(--muted); font-size:.95rem;}
+  .creative-glyph{
+    position:absolute; right:-10px; bottom:-24px; font-family:var(--serif); font-size:7rem;
+    color:rgba(237,234,225,0.04); font-weight:700; user-select:none;
+  }
+
+  /* CONTACT */
+  .contact{text-align:left;}
+  .contact h2{font-family:var(--serif); font-weight:500; font-size:clamp(2.2rem,5vw,3.6rem); max-width:700px;}
+  .contact h2 em{color:var(--gold); font-style:italic; font-weight:300;}
+  .contact-links{display:flex; gap:40px; margin-top:44px; flex-wrap:wrap;}
+  .contact-links a{
+    font-family:var(--mono); font-size:.85rem; letter-spacing:.05em; padding-bottom:6px; border-bottom:1px solid var(--line);
+    transition:border-color .3s, color .3s; color:var(--muted);
+  }
+  .contact-links a:hover{border-color:var(--gold); color:var(--gold);}
+
+  footer{
+    padding:36px 6vw; border-top:1px solid var(--line); display:flex; justify-content:space-between;
+    font-family:var(--mono); font-size:.72rem; color:var(--muted);
+  }
+
+  @media(max-width:860px){
+    .hero-grid, .about-grid, .stack-cols, .creative-grid{grid-template-columns:1fr;}
+    nav{display:none;}
+    .project{grid-template-columns:40px 1fr; row-gap:6px;}
+    .project-lang{grid-column:2; text-align:left;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .wave rect{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<header>
+  <span class="logo">RZ // rodrigozan</span>
+  <nav>
+    <a href="#about">Sobre</a>
+    <a href="#stack">Stack</a>
+    <a href="#projects">Projetos</a>
+    <a href="#experience">Trajetória</a>
+    <a href="#creative">Além do código</a>
+    <a href="#contact">Contato</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Full Stack Developer — São José dos Campos, BR</span>
+      <h1>Rodrigo<br>Zandonadi<br><em>constrói sistemas</em><br>com ritmo.</h1>
+      <p class="lead">Programador Web V na ACTi Tecnologia, fundador da Phanter AI. Do backend em Node.js e .NET a interfaces em React, Angular e Ionic — com a mesma atenção a estrutura que aplico compondo lofi worship no teclado.</p>
+      <div class="hero-tags">
+        <span class="tag">React</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Angular / Ionic</span>
+        <span class="tag">C# / ASP</span>
+        <span class="tag">MongoDB · SQL</span>
+        <span class="tag">Kotlin</span>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 300 64" preserveAspectRatio="none" id="waveSvg"></svg>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<section id="about">
+  <span class="eyebrow">Sobre</span>
+  <h2 class="section-title">Duas décadas de código, uma linguagem só: resolver problemas com forma.</h2>
+  <div class="about-grid">
+    <div>
+      <p>Formado em <strong>Marketing</strong> e em <strong>Análise e Desenvolvimento de Sistemas</strong>, atuo como desenvolvedor full stack transitando entre <strong>Node.js, C# e PHP</strong> no backend, e <strong>React, Angular e Vue</strong> no front — além de projetos mobile em <strong>Kotlin</strong>.</p>
+      <p>Fora do expediente, construo a <strong>Phanter AI</strong>, minha própria marca de soluções em tecnologia, e assino produções de <strong>lofi worship</strong> e ficção especulativa afrofuturista com raízes no folclore brasileiro.</p>
+    </div>
+    <div class="facts">
+      <div>
+        <div class="fact-num">209</div>
+        <div class="fact-label">REPOSITÓRIOS PÚBLICOS NO GITHUB</div>
+      </div>
+      <div>
+        <div class="fact-num">478</div>
+        <div class="fact-label">CONTRIBUIÇÕES NO ÚLTIMO ANO</div>
+      </div>
+      <div>
+        <div class="fact-num">V</div>
+        <div class="fact-label">NÍVEL ATUAL — PROGRAMADOR WEB, ACTi TECNOLOGIA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stack-wrap">
+<section id="stack">
+  <span class="eyebrow">Stack</span>
+  <h2 class="section-title">Ferramentas que domino de ponta a ponta.</h2>
+  <div class="stack-cols">
+    <div class="stack-col">
+      <h4>Frontend</h4>
+      <ul>
+        <li>React.js</li>
+        <li>Angular</li>
+        <li>Vue / Nuxt</li>
+        <li>Ionic</li>
+      </ul>
+    </div>
+    <div class="stack-col">
+      <h4>Backend</h4>
+      <ul>
+        <li>Node.js / Express</li>
+        <li>C# / ASP.NET MVC</li>
+        <li>PHP</li>
+        <li>TypeScript</li>
+      </ul>
+    </div>
+    <div class="stack-col">
+      <h4>Dados</h4>
+      <ul>
+        <li>MongoDB</li>
+        <li>SQL Server</li>
+        <li>Stored Procedures</li>
+        <li>WordPress / WP-CLI</li>
+      </ul>
+    </div>
+    <div class="stack-col">
+      <h4>Mobile & Outros</h4>
+      <ul>
+        <li>Kotlin / Gradle</li>
+        <li>Java</li>
+        <li>Git</li>
+        <li>Google Ads</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<section id="projects">
+  <span class="eyebrow">Projetos</span>
+  <h2 class="section-title">Do GitHub — repositórios em destaque.</h2>
+  <div class="projects">
+    <div class="project">
+      <div class="project-idx">01</div>
+      <div>
+        <div class="project-name">minhahoraagora</div>
+        <div class="project-desc">Aplicativo mobile de gestão de horas, desenvolvido nativamente.</div>
+      </div>
+      <div class="project-lang">Kotlin</div>
+    </div>
+    <div class="project">
+      <div class="project-idx">02</div>
+      <div>
+        <div class="project-name">wp-i-am-writer</div>
+        <div class="project-desc">Transforma o WordPress em uma plataforma de escrita literária, para escritores profissionais e amadores.</div>
+      </div>
+      <div class="project-lang">PHP</div>
+    </div>
+    <div class="project">
+      <div class="project-idx">03</div>
+      <div>
+        <div class="project-name">wakandaforeverbank</div>
+        <div class="project-desc">Simulação de sistema bancário — arquitetura orientada a objetos aplicada a um caso afrofuturista.</div>
+      </div>
+      <div class="project-lang">Java</div>
+    </div>
+    <div class="project">
+      <div class="project-idx">04</div>
+      <div>
+        <div class="project-name">writers_platform_nuxt_v1</div>
+        <div class="project-desc">Plataforma web para escritores construída sobre Nuxt.</div>
+      </div>
+      <div class="project-lang">Vue</div>
+    </div>
+    <div class="project">
+      <div class="project-idx">05</div>
+      <div>
+        <div class="project-name">whatsapp_api_whapi</div>
+        <div class="project-desc">Integração de automação de mensagens via WhatsApp API.</div>
+      </div>
+      <div class="project-lang">TypeScript</div>
+    </div>
+    <div class="project">
+      <div class="project-idx">06</div>
+      <div>
+        <div class="project-name">barcode_reader</div>
+        <div class="project-desc">Leitor de código de barras para fluxos de picking e conferência.</div>
+      </div>
+      <div class="project-lang">TypeScript</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <span class="eyebrow">Trajetória</span>
+  <h2 class="section-title">Do LinkedIn — experiência profissional.</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-role">Programador Web V</div>
+      <div class="tl-meta"><span class="tl-company">ACTi Tecnologia e Sistemas de Informação</span> · out/2025 — atual</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-role">Programador Web III</div>
+      <div class="tl-meta"><span class="tl-company">ACTi Tecnologia e Sistemas de Informação</span> · jun/2024 — out/2025</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-role">Desenvolvedor Full Stack</div>
+      <div class="tl-meta"><span class="tl-company">dbsnOOp</span> · abr/2023 — dez/2023</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-role">Desenvolvedor Pleno I</div>
+      <div class="tl-meta"><span class="tl-company">G4F Soluções Corporativas</span> · nov/2021 — set/2022</div>
+    </div>
+  </div>
+</section>
+
+<div class="creative-wrap">
+<section id="creative">
+  <span class="eyebrow">Além do código</span>
+  <h2 class="section-title">Duas outras linguagens que também falo fluentemente.</h2>
+  <div class="creative-grid">
+    <div class="creative-card">
+      <h3>Música — Rod Lofi</h3>
+      <p>Produção de lofi worship e ambient worship em teclado e synth, com passagem por guitarra, baixo e bateria. A mesma lógica de camadas e timing que uso em arquitetura de software.</p>
+      <div class="creative-glyph">♪</div>
+    </div>
+    <div class="creative-card">
+      <h3>Escrita — Ficção Especulativa</h3>
+      <p>Urban fantasy e afrofuturismo com raízes no folclore brasileiro e em mitologias africanas — o mesmo impulso de construir mundos coerentes, agora em prosa.</p>
+      <div class="creative-glyph">§</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section id="contact" class="contact">
+  <span class="eyebrow">Contato</span>
+  <h2>Vamos construir algo <em>com estrutura e alma</em>.</h2>
+  <div class="contact-links">
+    <a href="https://github.com/rodrigozan" target="_blank">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/rodrigozandonadi/" target="_blank">LinkedIn ↗</a>
+    <a href="#hero">Voltar ao topo ↑</a>
+  </div>
+</section>
+
+<footer>
+  <span>Rodrigo Zandonadi © 2026</span>
+  <span>Phanter AI</span>
+</footer>
+
+<script>
+  const svg = document.getElementById('waveSvg');
+  const bars = 42;
+  for(let i=0;i<bars;i++){
+    const h = 8 + Math.random()*48;
+    const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rect.setAttribute('x', i*(300/bars));
+    rect.setAttribute('y', 64-h);
+    rect.setAttribute('width', (300/bars)*0.55);
+    rect.setAttribute('height', h);
+    rect.style.opacity = 0.35 + Math.random()*0.65;
+    rect.style.transformOrigin = 'bottom';
+    rect.style.animation = `pulse ${1.2+Math.random()*1.6}s ease-in-out ${Math.random()*1.5}s infinite alternate`;
+    svg.appendChild(rect);
+  }
+  const styleEl = document.createElement('style');
+  styleEl.textContent = `@keyframes pulse{from{transform:scaleY(.55)}to{transform:scaleY(1)}}`;
+  document.head.appendChild(styleEl);
+</script>
+
+</body>
+</html>

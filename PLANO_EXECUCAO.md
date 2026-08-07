@@ -47,7 +47,7 @@ Total estimado: **8-10 sprints** (~2 a 2,5 meses em ritmo de projeto paralelo).
 ### Sprint 1.1
 - [ ] Definir paleta de cores e tipografia (dev/produto vs. música/ficção — decidir se são paletas distintas por seção ou uma paleta única com variações)
 - [ ] Tokens de design (via Tailwind config ou CSS variables)
-- [ ] Escrever copy definitivo: tagline do Hero, frase-manifesto, bio (About), textos de introdução de cada seção
+- [ ] Escrever copy definitivo: tagline do Hero, frase-manifesto, bio (About), textos de introdução de cada seção — usar `portifolio_modelo.html` como base de conteúdo real (bio, stack, trajetória, projetos; seção 1.1 do PRD), ignorando as seções de música/escrita desse modelo
 - [ ] Decidir estratégia bilíngue PT/EN (simultâneo vs. toggle — pendência do PRD)
 - [ ] Escolher biblioteca de ícones/assets visuais
 
@@ -62,8 +62,8 @@ Total estimado: **8-10 sprints** (~2 a 2,5 meses em ritmo de projeto paralelo).
 ### Sprint 2.1
 - [ ] Componente Hero (tagline, indicação das duas frentes, scroll cue, texto real no DOM)
 - [ ] Componente Manifesto (frase em tela cheia, reveal animado simples ao entrar em viewport — usar `IntersectionObserver` ou lib de scroll)
-- [ ] Componente About (bio, trajetória)
-- [ ] Nav fixo + Footer (estrutura, sem todos os links ainda ativos)
+- [ ] Componente About (bio, trajetória) — conteúdo e números reais vindos de `portifolio_modelo.html` (formação, stacks, 209 repositórios públicos, 478 contribuições no último ano, timeline ACTi/dbsnOOp/G4F)
+- [ ] Nav fixo + Footer (estrutura, sem todos os links ainda ativos) — links de contato (GitHub e LinkedIn) já confirmados em `portifolio_modelo.html`
 
 ### Sprint 2.2 (se necessário)
 - [ ] Refinamento de responsividade dessas seções (mobile/tablet/desktop)
@@ -78,7 +78,7 @@ Total estimado: **8-10 sprints** (~2 a 2,5 meses em ritmo de projeto paralelo).
 **Objetivo:** a seção mais importante para prova social — grid de projetos data-driven e a seção dedicada da Athos Management.
 
 ### Sprint 3.1
-- [ ] Popular `works.json` com os projetos reais (conteúdo fornecido pelo usuário)
+- [ ] Popular `works.json` com os projetos reais listados em `portifolio_modelo.html` (`minhahoraagora`, `wp-i-am-writer`, `wakandaforeverbank`, `writers_platform_nuxt_v1`, `whatsapp_api_whapi`, `barcode_reader`), reaproveitando as descrições já escritas no modelo
 - [ ] Componente de card de projeto: resultado em destaque na manchete, tags, imagem
 - [ ] Grid/listagem consumindo o JSON
 - [ ] Sistema de tags como filtro (client-side, sem precisar de backend)

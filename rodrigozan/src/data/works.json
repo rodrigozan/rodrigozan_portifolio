@@ -1,0 +1,12 @@
+[
+  {
+    "id": "exemplo-projeto",
+    "nome": "Nome do Projeto",
+    "resultado_destaque": "Resultado ou impacto em destaque, em uma frase.",
+    "descricao": "Descrição mais longa do projeto, contexto e decisões.",
+    "tags": ["tag-1", "tag-2"],
+    "imagem": "/works/exemplo-projeto.png",
+    "ano": 2026,
+    "link": "https://github.com/rodrigozan/exemplo-projeto"
+  }
+]
