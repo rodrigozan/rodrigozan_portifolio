@@ -34,6 +34,7 @@ Conteúdo a reaproveitar do modelo:
 | Não sacrificar performance por estética | LCP < 2.5s, TTI < 3.5s em 4G médio |
 | Ser acessível | Conteúdo crítico (nome, tagline, CTAs, textos de case) sempre presente como texto real no DOM, nunca só em canvas/WebGL |
 | Ter identidade autoral própria | Seção de música/ficção especulativa com peso visual equivalente ao portfólio técnico, não tratada como rodapé |
+| Ser legível por agentes de IA (AEO) | Um agente/LLM (recrutador rodando o site num agente, crawler de busca por IA) consegue responder corretamente sobre stack, projetos e disponibilidade a partir do endpoint MCP, `llms.txt` ou `/resume.txt` |
 
 ## 3. Público-alvo
 
@@ -57,6 +58,7 @@ Esses três públicos coexistem no mesmo site, então a navegação precisa deix
 - Motion/3D leve a moderado, sempre com fallback de conteúdo em texto real
 - SEO básico (meta tags, OG tags, sitemap)
 - Cena 3D completa em Three.js/WebGL (prisma com shader custom, preloader com scramble text, scroll-pin via GSAP ScrollTrigger, coverflow de Works com glitch/RGB-split) replicando a experiência de alche.studio — decisão tomada em 2026-08-10 (ver seção 9), com fallback textual/DOM completo e gating de qualquer debug UI atrás de `import.meta.env.DEV`
+- MCP endpoint + AEO (Agent Experience Optimization) — ver seção 5.9
 
 ### Fora do escopo (v1)
 - CMS/admin para editar conteúdo sem deploy
@@ -105,6 +107,18 @@ Esses três públicos coexistem no mesmo site, então a navegação precisa deix
 - Nav fixo enxuto (inspirado na Alche): Home / Works / [Sub-marca] / About / Música / Contato
 - Footer com redes sociais e links institucionais
 
+### 5.9 MCP Endpoint + AEO (Agent Experience Optimization)
+- **Objetivo**: garantir que agentes de IA (recrutador que joga o site num agente/LLM, crawler de busca por IA) consigam "ler" o portfólio corretamente, não só humanos via browser — diferencial real hoje, principalmente para vagas internacionais em empresas que já usam IA no recrutamento.
+- **Endpoint MCP** (ex: `/api/mcp`): JSON-RPC sobre HTTP implementando o protocolo MCP, com 3-4 tools:
+  - `get_resume` — resumo estruturado equivalente ao conteúdo da seção About (bio, stack, trajetória)
+  - `get_projects` — lista de projetos, mesma fonte de dados de `works.json`
+  - `check_availability` — status de disponibilidade para oportunidades (config simples, editável sem redeploy de conteúdo)
+  - `get_contact` (opcional) — links diretos de contato (GitHub, LinkedIn)
+- **`llms.txt`** na raiz do domínio, seguindo a convenção de llmstxt.org: texto simples listando quem é Rodrigo, stack, links principais — arquivo estático, servido diretamente pelo build (qualquer site estático suporta).
+- **Middleware de detecção de user-agent de terminal** (curl/wget e afins) servindo `/resume.txt` em texto puro — resumo direto sem HTML/CSS/JS, pensado para ser lido por agentes ou copiado/colado.
+- **Fonte de dados única**: as tools do MCP, o `llms.txt` e o `/resume.txt` devem reaproveitar os mesmos dados de `works.json` e do copy de About — nunca duplicar conteúdo manualmente em múltiplos lugares.
+- **Dependência arquitetural**: como o projeto é hoje um scaffold Vite (SPA estática), o endpoint MCP e o middleware de user-agent exigem uma camada de backend leve (Vercel Serverless/Edge Functions, Netlify Functions, ou um pequeno servidor Node/Express separado do build do Vite) — decisão a tomar junto com a plataforma de deploy (seções 7 e 9).
+
 ## 6. Requisitos Não-Funcionais
 
 - **Performance**: LCP < 2.5s, sem telas de transição bloqueantes acima de ~1s; qualquer transição de página deve ser "skippable" (clique/scroll interrompe). Nota (2026-08-10): a cena 3D (Three.js/WebGL) é carregada de forma lazy e não bloqueia o paint do conteúdo textual crítico, que continua sendo o elemento de LCP medido. Ainda assim, o TTI (< 3.5s) e o custo de CPU/GPU em devices de baixo desempenho ficam sob risco maior com a cena 3D completa — mitigação: device tiering/redução dinâmica de qualidade, fallback sem WebGL, e teste de campo obrigatório em hardware médio antes do DoD (seção 10) ser marcado como cumprido
@@ -121,7 +135,8 @@ Esses três públicos coexistem no mesmo site, então a navegação precisa deix
 - **3D (se aplicável)**: `@react-three/fiber` + `@react-three/drei`, uso pontual e otimizado (não replicar o peso da Alche)
 - **Estilo**: a decidir (Tailwind CSS é o caminho mais rápido dado o resto do ecossistema já usado nos outros projetos do usuário)
 - **Roteamento**: React Router (se multi-página) ou scroll único de single-page (a decidir conforme estrutura de Works)
-- **Deploy**: a decidir (Vercel/Netlify são os candidatos naturais para Vite)
+- **Deploy**: a decidir (Vercel/Netlify são os candidatos naturais para Vite) — precisa suportar backend leve (Serverless/Edge Functions) para o endpoint MCP e o middleware de user-agent (seção 5.9)
+- **MCP endpoint**: Node/Express (servidor próprio) ou função serverless na plataforma de deploy escolhida (Vercel/Netlify Functions), expondo JSON-RPC sobre HTTP
 
 ## 8. Referências de Design
 
@@ -146,6 +161,7 @@ Baseado na análise comparativa de alche.studio (três análises cruzadas: Claud
 | Nível de investimento em 3D/WebGL | ✅ Definido em 2026-08-10: réplica fiel de alche.studio com Three.js/WebGL custom (prisma com shader, GSAP ScrollTrigger para pin+timeline, preloader com scramble text, coverflow com glitch/RGB-split). Decisão do usuário, ciente do esforço e do risco de performance descrito na seção 6 |
 | Mudança de escopo 3D (2026-08-10) | Escopo original (seção 4) excluía WebGL pesado; revisto a pedido explícito do usuário após validação por screenshots do site de referência (alche.studio). Trade-off de performance aceito e mitigado com lazy-load, fallback sem WebGL e device tiering |
 | Biblioteca de estilo (Tailwind vs. CSS Modules vs. outro) | **Pendente — recomendação: Tailwind** |
+| Plataforma de deploy com suporte a backend leve (para MCP endpoint) | **Pendente — precisa suportar Serverless/Edge Functions ou servidor Node/Express** |
 
 ## 10. Critérios de Aceite (Definition of Done da v1)
 
@@ -155,4 +171,7 @@ Baseado na análise comparativa de alche.studio (três análises cruzadas: Claud
 - [ ] Texto crítico auditável por leitor de tela (teste manual com VoiceOver/NVDA ou axe DevTools)
 - [ ] Responsivo em mobile, tablet, desktop
 - [ ] Meta tags e Open Graph configurados
+- [ ] `llms.txt` publicado na raiz do domínio
+- [ ] Endpoint MCP responde corretamente às 3-4 tools via JSON-RPC (`get_resume`, `get_projects`, `check_availability`)
+- [ ] Requisição via curl/wget recebe `/resume.txt` em texto puro
 - [ ] Deploy funcional em ambiente de produção com domínio próprio
