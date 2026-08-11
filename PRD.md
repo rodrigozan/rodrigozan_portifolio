@@ -56,13 +56,13 @@ Esses três públicos coexistem no mesmo site, então a navegação precisa deix
 - Bilíngue PT/EN (apresentação simultânea ou toggle — decisão em aberto, ver Riscos)
 - Motion/3D leve a moderado, sempre com fallback de conteúdo em texto real
 - SEO básico (meta tags, OG tags, sitemap)
+- Cena 3D completa em Three.js/WebGL (prisma com shader custom, preloader com scramble text, scroll-pin via GSAP ScrollTrigger, coverflow de Works com glitch/RGB-split) replicando a experiência de alche.studio — decisão tomada em 2026-08-10 (ver seção 9), com fallback textual/DOM completo e gating de qualquer debug UI atrás de `import.meta.env.DEV`
 
 ### Fora do escopo (v1)
 - CMS/admin para editar conteúdo sem deploy
 - Blog completo (pode virar v2)
 - Loja/monetização direta
 - Multilíngue além de PT/EN
-- Animações 3D pesadas equivalentes ao nível Alche (WebGL customizado com shaders) — avaliar como v2 se performance permitir
 
 ## 5. Requisitos Funcionais
 
@@ -107,7 +107,7 @@ Esses três públicos coexistem no mesmo site, então a navegação precisa deix
 
 ## 6. Requisitos Não-Funcionais
 
-- **Performance**: LCP < 2.5s, sem telas de transição bloqueantes acima de ~1s; qualquer transição de página deve ser "skippable" (clique/scroll interrompe)
+- **Performance**: LCP < 2.5s, sem telas de transição bloqueantes acima de ~1s; qualquer transição de página deve ser "skippable" (clique/scroll interrompe). Nota (2026-08-10): a cena 3D (Three.js/WebGL) é carregada de forma lazy e não bloqueia o paint do conteúdo textual crítico, que continua sendo o elemento de LCP medido. Ainda assim, o TTI (< 3.5s) e o custo de CPU/GPU em devices de baixo desempenho ficam sob risco maior com a cena 3D completa — mitigação: device tiering/redução dinâmica de qualidade, fallback sem WebGL, e teste de campo obrigatório em hardware médio antes do DoD (seção 10) ser marcado como cumprido
 - **Acessibilidade**: conteúdo textual crítico sempre no DOM; contraste mínimo AA; navegação por teclado funcional mesmo com seções 3D
 - **SEO**: meta tags dinâmicas por página, Open Graph, sitemap.xml
 - **Responsividade**: mobile-first ou pelo menos paridade funcional completa em mobile (a Alche não foi avaliada em mobile — não repetir a lacuna)
@@ -143,7 +143,8 @@ Baseado na análise comparativa de alche.studio (três análises cruzadas: Claud
 | Bilíngue: apresentação simultânea PT/EN ou toggle | **Pendente** |
 | Copy definitivo (tagline, manifesto, bios) | ✅ Base real disponível em `portifolio_modelo.html` (seção 1.1) — falta apenas adaptar tom/manifesto, o conteúdo factual (bio, stack, projetos, trajetória) já está levantado |
 | Canal de contato (formulário vs. link externo) | **Pendente** |
-| Nível de investimento em 3D/WebGL | **Pendente — depende de orçamento de tempo e hardware alvo** |
+| Nível de investimento em 3D/WebGL | ✅ Definido em 2026-08-10: réplica fiel de alche.studio com Three.js/WebGL custom (prisma com shader, GSAP ScrollTrigger para pin+timeline, preloader com scramble text, coverflow com glitch/RGB-split). Decisão do usuário, ciente do esforço e do risco de performance descrito na seção 6 |
+| Mudança de escopo 3D (2026-08-10) | Escopo original (seção 4) excluía WebGL pesado; revisto a pedido explícito do usuário após validação por screenshots do site de referência (alche.studio). Trade-off de performance aceito e mitigado com lazy-load, fallback sem WebGL e device tiering |
 | Biblioteca de estilo (Tailwind vs. CSS Modules vs. outro) | **Pendente — recomendação: Tailwind** |
 
 ## 10. Critérios de Aceite (Definition of Done da v1)

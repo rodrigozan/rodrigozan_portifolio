@@ -8,6 +8,10 @@ Monorepo de portfólio pessoal de Rodrigo Zan (dev, músico, criador de ficção
 
 **Estado atual: projeto ainda não implementado.** `rodrigozan/` é o scaffold padrão gerado pelo `create-vite` (template react-ts), sem customização — `src/App.tsx` ainda é a tela de boas-vindas do Vite. Antes de implementar qualquer seção, leia `PRD.md` (requisitos e escopo v1) e `PLANO_EXECUCAO.md` (fases/sprints) na raiz — eles definem a arquitetura de informação, decisões pendentes e ordem de execução esperada.
 
+## ATENÇÃO
+
+NUNCA DELETE A PASTA NODE MODULES QUANDO DER ERRO EM UMA DEPENDENCIA NOVA INSTALADA. DELETE SÓ A DEPENDENCIA. NÃO TEM NEXO FAZER ISSO.
+
 ## Comandos
 
 Todos os comandos rodam dentro de `rodrigozan/`:

@@ -1,12 +1,32 @@
 [
   {
-    "id": "exemplo-projeto",
-    "nome": "Nome do Projeto",
-    "resultado_destaque": "Resultado ou impacto em destaque, em uma frase.",
-    "descricao": "Descrição mais longa do projeto, contexto e decisões.",
-    "tags": ["tag-1", "tag-2"],
-    "imagem": "/works/exemplo-projeto.png",
-    "ano": 2026,
-    "link": "https://github.com/rodrigozan/exemplo-projeto"
+    "id": "wakandaforeverbank",
+    "nome": "wakandaforeverbank",
+    "resultado_destaque": "Sistema bancário simulado com arquitetura orientada a objetos, em cenário afrofuturista.",
+    "descricao": "Simulação de sistema bancário — arquitetura orientada a objetos aplicada a um caso afrofuturista.",
+    "tags": ["java", "poo", "simulação"],
+    "imagem": "/works/wakandaforeverbank.png",
+    "ano": 2022,
+    "link": "https://github.com/rodrigozan/wakandaforeverbank"
+  },
+  {
+    "id": "whatsapp_api_whapi",
+    "nome": "whatsapp_api_whapi",
+    "resultado_destaque": "Automatiza o envio de mensagens integrando direto com a API do WhatsApp.",
+    "descricao": "Integração de automação de mensagens via WhatsApp API.",
+    "tags": ["typescript", "automação", "whatsapp"],
+    "imagem": "/works/whatsapp_api_whapi.png",
+    "ano": 2024,
+    "link": "https://github.com/rodrigozan/whatsapp_api_whapi"
+  },
+  {
+    "id": "barcode_reader",
+    "nome": "barcode_reader",
+    "resultado_destaque": "Leitor de código de barras para acelerar picking e conferência de estoque.",
+    "descricao": "Leitor de código de barras para fluxos de picking e conferência.",
+    "tags": ["typescript", "leitura de código", "logística"],
+    "imagem": "/works/barcode_reader.png",
+    "ano": 2025,
+    "link": "https://github.com/rodrigozan/barcode_reader"
   }
 ]
